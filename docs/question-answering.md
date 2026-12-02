@@ -1,23 +1,10 @@
 # Question answering
 
-End-to-end guide: natural-language budget questions → routing → analytics →
-Claude narration, plus budget/diet insight heuristics.
+A spending question is routed, the totals are added, and hosted AI writes the sentence from those totals. Budget and diet notes are plain checks on those totals.
 
-📌 **Test matrix (scenarios + key facts):** [question-answering-test-matrix.md](question-answering-test-matrix.md)  
-📌 **Analytics contract:** [analytics-schema.md](analytics-schema.md) · [analytics.md](analytics.md)  
-📌 **Upstream taxonomy:** [n8n categorization-schema.md](https://github.com/RoxanaTapia/receipt-intelligence-n8n/blob/main/docs/categorization-schema.md)  
-📌 **Prompt style:** [n8n-claude-standards.md](https://github.com/RoxanaTapia/receipt-intelligence-n8n/blob/main/docs/n8n-claude-standards.md)
+Sample questions and expected routing: [question-answering-test-matrix.md](question-answering-test-matrix.md). Shapes and the analytics guide: [analytics-schema.md](analytics-schema.md), [analytics.md](analytics.md). Categories and prompt style from the reading step: [categorization-schema.md](https://github.com/RoxanaTapia/receipt-intelligence-n8n/blob/main/docs/categorization-schema.md), [n8n-claude-standards.md](https://github.com/RoxanaTapia/receipt-intelligence-n8n/blob/main/docs/n8n-claude-standards.md).
 
-## Role of this document
-
-| Consumer | How it uses this doc |
-|----------|----------------------|
-| **Operators** | Setup, env vars, example `curl` |
-| **`app/qa_prompts.py`** | Distilled routing + narration prompts at runtime |
-| **`app/qa_service.py`** | Validate routed JSON → analytics → narrate |
-| **Test matrix** | Expected routing JSON and key facts for sample questions |
-
-Claude receives a **distilled prompt** at runtime — not this markdown file.
+Operators use this page for setup and example requests. The running prompt is the short one in [`app/qa_prompts.py`](../app/qa_prompts.py), which [`app/qa_service.py`](../app/qa_service.py) sends. The [test matrix](question-answering-test-matrix.md) holds the expected routing and key facts.
 
 ## Pipeline
 
@@ -43,7 +30,7 @@ and an Anthropic API key for live Q&A.
 
 | Variable | Required | Purpose |
 |----------|----------|---------|
-| `RECEIPT_DATA_PATH` | No (has default) | Directory of categorized `*.json` — see [`.env.example`](../.env.example) |
+| `RECEIPT_DATA_PATH` | No (has default) | Directory of categorized `*.json`. See [`.env.example`](../.env.example) |
 | `ANTHROPIC_API_KEY` | Yes for `POST /questions` | Routing + narration Claude calls |
 | `ANTHROPIC_MODEL` | No | Override default Haiku model id |
 
@@ -79,17 +66,17 @@ Response shape: `{ "answer", "facts", "query", "meta?" }`. On refusal
 OpenAPI UI: `http://localhost:8000/docs`. Scenario checklist:
 [question-answering-test-matrix.md](question-answering-test-matrix.md).
 
-Analytics-only setup (no Anthropic key): [analytics.md — Local setup](analytics.md#local-setup-and-run).
+Analytics-only setup (no Anthropic key): [analytics.md: Local setup](analytics.md#local-setup-and-run).
 
 | Stage | Owner | Rule |
 |-------|-------|------|
 | Interpret NL → structured query | Claude (routing) | Fuzzy synonyms, intent, time phrases |
 | Validate JSON | Python / Pydantic | Fail closed on unknown categories or bad time modes |
-| Compute totals / shares | Analytics layer | Deterministic — never invent amounts |
+| Compute totals / shares | Analytics layer | Deterministic. Never invent amounts |
 | Build budget/diet insights | Insight service | Rule-based; only for `general_insight` (and `GET /analytics/insights`) |
 | Narrate answer | Claude | Use only facts from analytics / insights |
 
-⚠️ **Do not** use Claude to invent spend amounts. Routing may guess *intent and filters*; money comes only from aggregation/summary.
+Do not use Claude to invent spend amounts. Routing may guess intent and filters. Money comes only from aggregation and summary.
 
 ## Intent types
 
@@ -120,7 +107,7 @@ If the question is empty or not about spending, set `"intent": null` and
 Map phrases to [time ranges](analytics-schema.md#time-ranges). Named rolling
 windows (`last_week`, `last_month`, `last_N_days`) are relative to `as_of`
 (usually today), not calendar week/month boundaries. Undated questions do
-**not** use those presets — see the last row below. Python also rewrites a
+**not** use those presets. See the last row below. Python also rewrites a
 rolling preset when the question named no period (`apply_undated_window` in
 [`app/qa_facts.py`](../app/qa_facts.py)), so a router that still emits
 `last_week` is corrected before aggregation.
@@ -137,12 +124,12 @@ rolling preset when the question named no period (`apply_undated_window` in
 | Ambiguity | Rule |
 |-----------|------|
 | “this week” / “this month” | Treat as rolling `last_week` / `last_month` unless the user gives explicit dates |
-| Unparseable date | `"time_range": null` + `"error": "ambiguous_time"` — do not guess a year |
+| Unparseable date | `"time_range": null` + `"error": "ambiguous_time"`. Do not guess a year |
 
 ## Category mapping
 
 Allowed taxonomy values (lowercase): `food`, `snacks`, `drinks`, `household`,
-`other`. Unknown tokens must **not** be invented — omit from `categories` or
+`other`. Unknown tokens must **not** be invented. Omit them from `categories` or
 set `"error": "unknown_category"`.
 
 | Colloquial / synonym | Taxonomy |
@@ -398,7 +385,7 @@ Plain-text answer only — no markdown fences, no extra JSON wrapper.
 ### Endpoint shape
 
 `POST /questions` with `{ "question": "...", "start_date"?: "...", "end_date"?: "..." }`
-returns `{ "answer", "facts", "query", "meta?" }` — see [Setup and curl](#setup-and-curl).
+returns `{ "answer", "facts", "query", "meta?" }`. See [Setup and curl](#setup-and-curl).
 Optional `start_date` / `end_date` are inclusive ISO dates, same contract as
 `GET /analytics/summary`. Both are required when either is sent; unknown extra
 fields are ignored. When the question names no period, those bounds (or the
@@ -411,7 +398,7 @@ For `general_insight`, `facts.insights` holds the structured insight list from
 ## Budget and diet insights
 
 Composite signals built from [`SummaryResponse`](analytics-schema.md#structured-summaries)
-shares — not Claude guesses. Lifestyle spending patterns only; **not** medical
+shares, not Claude guesses. Lifestyle spending patterns only, **not** medical
 or nutritional advice.
 
 | Path | How insights are produced |
@@ -426,9 +413,9 @@ Implementation: [`app/insight_service.py`](../app/insight_service.py),
 
 | `insight_type` | Formula | Default threshold | Severity |
 |----------------|---------|-------------------|----------|
-| `snacks_share_of_grocery` | `snacks / (food + snacks) × 100` | **20%** — warning when above | `warning` / `ok` |
+| `snacks_share_of_grocery` | `snacks / (food + snacks) × 100` | **20%**. Warning when above | `warning` / `ok` |
 | `top_spend_category` | Top category by `total_spend` (share of total) | none (informational) | `info` |
-| `high_discretionary_share` | `(snacks + drinks) / total × 100` | **40%** — warning when above | `warning` / `ok` |
+| `high_discretionary_share` | `(snacks + drinks) / total × 100` | **40%**. Warning when above | `warning` / `ok` |
 
 Constants: `SNACKS_SHARE_OF_GROCERY_WARN_PCT`, `HIGH_DISCRETIONARY_WARN_PCT`
 in [`app/insight_service.py`](../app/insight_service.py) (overridable as
@@ -450,16 +437,6 @@ no spending for the period.
   "text": "Snacks were 25.0% of your grocery spend (food + snacks) last 7 days. That's above the 20% guideline."
 }
 ```
-
-## Related work
-
-| Issue | Delivers |
-|-------|----------|
-| ✅ #3–#7 | `AnalyticsQuery`, aggregation, summaries, REST, analytics docs |
-| ✅ #9 | Routing contract, mappings, routing prompt |
-| ✅ #8 | `POST /questions`, narration prompt, Anthropic env |
-| ✅ #10 | Insight heuristics, `GET /analytics/insights`, thresholds |
-| ✅ #11 | Test matrix, setup/`curl` guide, README links |
 
 ## Related docs
 
