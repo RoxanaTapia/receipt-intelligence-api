@@ -1,11 +1,10 @@
 # Analytics guide
 
-End-to-end guide: categorized receipt JSON on disk → load → dedup → aggregation → REST.
+Categorized receipt JSON on disk is loaded, deduplicated, totaled, and served.
 
-📌 **Schema contract** (time ranges, filters, response shapes, dedup policy):
-[analytics-schema.md](analytics-schema.md).
+Shapes, time ranges, filters, and the dedup rules: [analytics-schema.md](analytics-schema.md).
 
-**Upstream data:** [n8n data/README.md](https://github.com/RoxanaTapia/receipt-intelligence-n8n/blob/main/data/README.md)
+Where the files come from: [n8n data/README.md](https://github.com/RoxanaTapia/receipt-intelligence-n8n/blob/main/data/README.md)
 (filenames, content hash, re-runs).
 
 ## Architecture
@@ -50,7 +49,7 @@ Each file is one categorization run; the filename includes a **content hash**.
 | Re-run with different categories | New hash → **second file** for the same trip |
 
 So `ls data/receipts/` counts **files**, not necessarily **shopping trips**. Analytics
-deduplicates before totaling — see [Deduplication](#deduplication) below.
+deduplicates before totaling. See [Deduplication](#deduplication) below.
 
 Point this API at that directory with `RECEIPT_DATA_PATH` (default: sibling n8n path
 in [`.env.example`](../.env.example)).
@@ -64,7 +63,7 @@ with at least one categorized JSON in `data/receipts/`.
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # optional — default already points at sibling receipts
+cp .env.example .env   # optional; the default already points at sibling receipts
 uvicorn app.main:app --reload
 ```
 
@@ -111,10 +110,10 @@ zero totals (not an error).
 ### curl examples
 
 ```bash
-# Category totals — explicit range
+# Category totals, explicit range
 curl "http://localhost:8000/analytics/spending?start_date=2026-05-01&end_date=2026-05-19"
 
-# Drinks only — rolling window
+# Drinks only, rolling window
 curl "http://localhost:8000/analytics/spending?preset=last_N_days&n_days=14&categories=drinks"
 
 # Structured summary facts
@@ -133,12 +132,12 @@ Response shapes: [Aggregation](analytics-schema.md#aggregation),
 [Receipt coverage](analytics-schema.md#receipt-coverage).
 
 Thresholds and insight types:
-[question-answering.md — Budget and diet insights](question-answering.md#budget-and-diet-insights).
+[question-answering.md: Budget and diet insights](question-answering.md#budget-and-diet-insights).
 
 ## Deduplication
 
-⚠️ **Why this section exists:** a raw file count can be higher than spend
-`receipt_count`. That is expected when re-categorization wrote a new hash file.
+A raw file count can be higher than spend `receipt_count`. That is expected
+when re-categorization wrote a new hash file.
 
 ### Why multiple hash files exist
 
@@ -151,7 +150,7 @@ disk for audit. Details:
 
 | Concept | Rule |
 |---------|------|
-| **Logical key** | `(date, merchant, line items by description/qty/price)` — **category excluded** |
+| **Logical key** | `(date, merchant, line items by description/qty/price)`. **Category is excluded.** |
 | **Winner** | Latest `categorized_at` (fallback: file mtime) |
 | **Effect** | Totals use one version per trip; superseded files are ignored |
 
@@ -173,7 +172,7 @@ Compare:
 | `deduplication.deduplicated_count` | How many files were superseded |
 | `deduplication.superseded_files` | Filenames dropped from totals (when present) |
 
-If `files_loaded` > `logical_receipt_count`, dedup is doing its job — spending totals
+If `files_loaded` > `logical_receipt_count`, dedup is doing its job. Spending totals
 should match the logical set, not `ls | wc -l`.
 
 ## Related docs
