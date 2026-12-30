@@ -9,5 +9,5 @@ What changed in this API.
 - Make the question files easy to read (#57).
 - Mirror the tests to the source layout (#58).
 - Tidy deploy and the top-level files (#59).
-- Keep only the hidden config the repo uses (#60).
-- Refresh the README map and changelog (#52).
+- Update AGENTS.md and the rules for the new folders (#60).
+- Refresh the README map and changelog (#61).
