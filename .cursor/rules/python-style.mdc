@@ -7,7 +7,7 @@ alwaysApply: false
 # Python style
 
 Ruff formats and checks Python. Settings are in `pyproject.toml`: line length
-100, rules E, F, and I.
+100, rules E, F, and I. Pytest settings are in the same file.
 
 - Prefer the simple change that solves the problem.
 - Keep each function small and named for what it does.
