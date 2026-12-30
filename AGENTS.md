@@ -28,7 +28,7 @@ The demo builds this API and shares that receipt folder.
 |---|---|
 | [README.md](README.md) | What this API is, and how to run it |
 | [app/](app/) | The FastAPI application |
-| [app/main.py](app/main.py) | Entrypoint and health check |
+| [app/main.py](app/main.py) | Entrypoint: builds the app and adds the routers |
 | [app/routers/](app/routers/) | Analytics and question routes |
 | [app/receipts/](app/receipts/) | Receipt loading and coverage |
 | [app/receipts/load.py](app/receipts/load.py) | Reads categorized receipt JSON |
