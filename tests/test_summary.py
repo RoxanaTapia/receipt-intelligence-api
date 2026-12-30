@@ -3,7 +3,6 @@
 from datetime import date
 from pathlib import Path
 
-from app.aggregation import aggregate_spending
 from app.analytics_models import (
     AggregationResponse,
     AnalyticsQuery,
@@ -13,7 +12,8 @@ from app.analytics_models import (
     TimeRangePreset,
 )
 from app.models import Category
-from app.summary import build_summary, category_percentage, format_period_label
+from app.spending.summary import build_summary, category_percentage, format_period_label
+from app.spending.totals import aggregate_spending
 
 AGG_FIXTURES = Path(__file__).parent / "fixtures" / "aggregation"
 

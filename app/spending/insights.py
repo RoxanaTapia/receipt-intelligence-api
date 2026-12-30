@@ -1,6 +1,7 @@
 """Budget and diet insight heuristics (#10).
 
-Pure functions over ``SummaryResponse`` — transparent thresholds, no Claude.
+Story: a caller asks for budget and diet signals from a summary.
+Steps: read the category shares, apply the documented thresholds, then return the insights.
 Lifestyle spending signals only; not medical or nutritional advice.
 """
 
@@ -10,7 +11,7 @@ from app.analytics_models import CategoryShare, SummaryResponse
 from app.insight_models import Insight, InsightSeverity
 from app.models import Category
 
-# Documented thresholds — keep in sync with docs/question-answering.md (#10).
+# Documented thresholds. Keep in sync with docs/question-answering.md (#10).
 # snacks / (food + snacks): flag when snacks take a large slice of grocery spend.
 SNACKS_SHARE_OF_GROCERY_WARN_PCT: float = 20.0
 # (snacks + drinks) / total: flag when discretionary categories dominate.

@@ -44,11 +44,13 @@ This API adds the totals and answers in plain language. If the receipts do not c
 
 ```text
 app/
-├── loader.py              Read categorized receipt JSON
-├── aggregation.py         Add the totals
-├── summary.py             Facts from those totals
-├── insight_service.py     Budget and diet checks, in plain code
-├── coverage.py            Which files loaded, and the date span
+├── receipts/
+│   ├── load.py            Read categorized receipt JSON
+│   └── coverage.py        Which files loaded, and the date span
+├── spending/
+│   ├── totals.py          Add the totals
+│   ├── summary.py         Facts from those totals
+│   └── insights.py        Budget and diet checks, in plain code
 ├── qa_routing.py          Read the question into a lookup
 ├── qa_prompts.py          What hosted AI is asked to do
 ├── qa_service.py          The answer, from those facts

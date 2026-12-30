@@ -10,26 +10,21 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends
 
-from app.aggregation import aggregate_spending
 from app.analytics_models import (
     AggregationResponse,
     AnalyticsQuery,
     ReceiptCoverageResponse,
     SummaryResponse,
 )
-from app.config import get_receipt_data_path
-from app.coverage import receipt_coverage
+from app.config import get_data_path
 from app.insight_models import InsightResponse
-from app.insight_service import generate_insights
+from app.receipts.coverage import receipt_coverage
 from app.routers.analytics_query import build_analytics_query
-from app.summary import build_summary
+from app.spending.insights import generate_insights
+from app.spending.summary import build_summary
+from app.spending.totals import aggregate_spending
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
-
-
-def get_data_path() -> Path:
-    """Resolved receipt directory. Overridden in tests."""
-    return get_receipt_data_path()
 
 
 @router.get("/spending", response_model=AggregationResponse)

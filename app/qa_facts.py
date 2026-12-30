@@ -6,15 +6,15 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
-from app.aggregation import aggregate_spending, resolve_time_range
 from app.analytics_models import (
     AggregationResponse,
     AnalyticsQuery,
     AnalyticsTimeRange,
 )
-from app.insight_service import generate_insights
 from app.qa_models import Intent, QuestionFacts, QuestionQuery, RoutedQuery
-from app.summary import build_summary
+from app.spending.insights import generate_insights
+from app.spending.summary import build_summary
+from app.spending.totals import aggregate_spending, resolve_time_range
 
 DEFAULTED_TO_LAST_WEEK = "defaulted_time_range_to_last_week"
 DEFAULTED_TO_REQUEST_WINDOW = "defaulted_time_range_to_request_window"

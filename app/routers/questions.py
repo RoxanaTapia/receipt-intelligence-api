@@ -11,16 +11,11 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException
 
 from app.claude_client import AnthropicClaudeClient, ClaudeCompleter
-from app.config import get_anthropic_api_key, get_receipt_data_path
+from app.config import get_anthropic_api_key, get_data_path
 from app.qa_models import QuestionRequest, QuestionResponse
 from app.qa_service import answer_question
 
 router = APIRouter(tags=["questions"])
-
-
-def get_data_path() -> Path:
-    """Resolved receipt directory. Overridden in tests."""
-    return get_receipt_data_path()
 
 
 def get_claude() -> ClaudeCompleter:

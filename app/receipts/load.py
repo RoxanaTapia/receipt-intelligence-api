@@ -1,4 +1,8 @@
-"""Load and flatten categorized receipt JSON from disk."""
+"""Load and flatten categorized receipt JSON from disk.
+
+Story: a caller needs the receipts in the data folder.
+Steps: scan the JSON files, skip the invalid ones, then flatten line items.
+"""
 
 from dataclasses import dataclass
 from pathlib import Path

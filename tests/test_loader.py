@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from app.loader import load_line_items, load_receipts
 from app.models import Category
+from app.receipts.load import load_line_items, load_receipts
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 

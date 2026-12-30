@@ -12,11 +12,11 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from app.claude_client import AnthropicClaudeClient, ClaudeCompleter
-from app.coverage import receipt_coverage
 from app.qa_facts import _gather_facts, _to_question_query, apply_undated_window
 from app.qa_models import QuestionFacts, QuestionResponse
 from app.qa_prompts import NARRATION_SYSTEM, build_narration_user_message
 from app.qa_routing import _route_question
+from app.receipts.coverage import receipt_coverage
 
 
 def answer_question(

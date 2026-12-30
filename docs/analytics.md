@@ -11,7 +11,7 @@ Where the files come from: [n8n data/README.md](https://github.com/RoxanaTapia/r
 
 ```mermaid
 flowchart LR
-  Disk["data/receipts/*.json\n(n8n writes)"] --> Loader["loader.py"]
+  Disk["data/receipts/*.json\n(n8n writes)"] --> Loader["receipts/load.py"]
   Loader --> Dedup["deduplicate_receipts\n(latest categorized_at)"]
   Dedup --> Agg["aggregate_spending"]
   Agg --> Summary["build_summary"]
@@ -26,12 +26,12 @@ flowchart LR
 | Stage | Module | Role |
 |-------|--------|------|
 | Config | [`app/config.py`](../app/config.py) | Resolve `RECEIPT_DATA_PATH` |
-| Load | [`app/loader.py`](../app/loader.py) | Read + validate every `*.json` |
-| Dedup | [`app/aggregation.py`](../app/aggregation.py) | One winner per logical receipt |
-| Aggregate | [`app/aggregation.py`](../app/aggregation.py) | Category totals over a time range |
-| Summarize | [`app/summary.py`](../app/summary.py) | Structured facts from aggregation |
-| Insights | [`app/insight_service.py`](../app/insight_service.py) | Budget/diet heuristics |
-| Coverage | [`app/coverage.py`](../app/coverage.py) | Files loaded vs logical count |
+| Load | [`app/receipts/load.py`](../app/receipts/load.py) | Read + validate every `*.json` |
+| Dedup | [`app/spending/totals.py`](../app/spending/totals.py) | One winner per logical receipt |
+| Aggregate | [`app/spending/totals.py`](../app/spending/totals.py) | Category totals over a time range |
+| Summarize | [`app/spending/summary.py`](../app/spending/summary.py) | Structured facts from aggregation |
+| Insights | [`app/spending/insights.py`](../app/spending/insights.py) | Budget/diet heuristics |
+| Coverage | [`app/receipts/coverage.py`](../app/receipts/coverage.py) | Files loaded vs logical count |
 | REST | [`app/routers/analytics.py`](../app/routers/analytics.py) | Thin HTTP adapter |
 
 Routes stay thin: query params → `AnalyticsQuery` → service → response model
