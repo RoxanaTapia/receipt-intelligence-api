@@ -1,7 +1,8 @@
 """Spending aggregation over categorized receipts (#4).
 
-Resolves time ranges, deduplicates logical receipts per the #3 policy, then
-sums line-item prices by category. See docs/analytics-schema.md.
+Story: a caller asks for category totals in a time range.
+Steps: resolve the dates, drop duplicate receipts, then add the line items.
+See docs/analytics-schema.md.
 """
 
 from __future__ import annotations
@@ -18,8 +19,8 @@ from app.analytics_models import (
     DeduplicationMeta,
     TimeRangePreset,
 )
-from app.loader import LoadedReceipt, load_receipts
 from app.models import CategorizedReceipt, Category
+from app.receipts.load import LoadedReceipt, load_receipts
 
 
 def resolve_time_range(time_range: AnalyticsTimeRange, as_of: date) -> tuple[date, date]:
@@ -42,7 +43,7 @@ def resolve_time_range(time_range: AnalyticsTimeRange, as_of: date) -> tuple[dat
 
 
 def logical_receipt_key(receipt: CategorizedReceipt) -> tuple:
-    """Identity of one shopping trip — category excluded so re-labels still match."""
+    """Identity of one shopping trip. Category is excluded so re-labels still match."""
     items = tuple(
         sorted((item.description, item.quantity, item.price) for item in receipt.line_items)
     )

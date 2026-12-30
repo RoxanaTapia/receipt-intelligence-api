@@ -1,7 +1,8 @@
 """Structured spending summaries on top of aggregation (#5).
 
-Turns AggregationResponse rows into percentages, top-N categories, period
-labels, and template-filled summary facts. See docs/analytics-schema.md.
+Story: a caller asks for shares, top categories, and period facts.
+Steps: turn the totals into percentages, rank the categories, then fill the facts.
+See docs/analytics-schema.md.
 """
 
 from __future__ import annotations

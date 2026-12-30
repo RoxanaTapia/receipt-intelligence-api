@@ -3,15 +3,15 @@
 from datetime import date
 from pathlib import Path
 
-from app.aggregation import (
+from app.analytics_models import AnalyticsQuery, AnalyticsTimeRange, TimeRangePreset
+from app.models import Category
+from app.receipts.load import load_receipts
+from app.spending.totals import (
     aggregate_spending,
     deduplicate_receipts,
     logical_receipt_key,
     resolve_time_range,
 )
-from app.analytics_models import AnalyticsQuery, AnalyticsTimeRange, TimeRangePreset
-from app.loader import load_receipts
-from app.models import Category
 
 AGG_FIXTURES = Path(__file__).parent / "fixtures" / "aggregation"
 

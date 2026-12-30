@@ -1,7 +1,7 @@
 """Receipt coverage metadata for debug endpoints (#6).
 
-Exposes how many files loaded, logical receipts after dedup, and the
-transaction-date span — without computing spending totals.
+Story: a caller asks which files loaded and the date span.
+Steps: load the receipts, drop duplicates, then report counts and dates.
 """
 
 from __future__ import annotations
@@ -9,10 +9,10 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-from app.aggregation import deduplicate_receipts
 from app.analytics_models import ReceiptCoverageResponse
 from app.config import get_receipt_data_path
-from app.loader import load_receipts
+from app.receipts.load import load_receipts
+from app.spending.totals import deduplicate_receipts
 
 
 def receipt_coverage(data_path: Path | None = None) -> ReceiptCoverageResponse:

@@ -19,6 +19,11 @@ def get_receipt_data_path() -> Path:
     return DEFAULT_RECEIPT_DATA_PATH
 
 
+def get_data_path() -> Path:
+    """Resolved receipt directory. Overridden in tests."""
+    return get_receipt_data_path()
+
+
 def get_anthropic_api_key() -> str | None:
     """Anthropic API key for Q&A routing and narration (#8)."""
     raw = os.environ.get("ANTHROPIC_API_KEY")
