@@ -1,4 +1,4 @@
-# Production image for Receipt Intelligence API (Compose / Hetzner demo).
+# Image the demo Compose file builds. Keep this file at the repo root.
 FROM python:3.11-slim
 
 WORKDIR /app

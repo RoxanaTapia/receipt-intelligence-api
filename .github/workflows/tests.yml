@@ -1,3 +1,4 @@
+# Runs the same Ruff and pytest commands as AGENTS.md.
 name: Tests
 
 on:
