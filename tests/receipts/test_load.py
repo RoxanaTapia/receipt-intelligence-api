@@ -5,7 +5,7 @@ from pathlib import Path
 from app.models import Category
 from app.receipts.load import load_line_items, load_receipts
 
-FIXTURES_DIR = Path(__file__).parent / "fixtures"
+FIXTURES_DIR = Path(__file__).resolve().parents[1] / "fixtures"
 
 
 def test_load_categorized_fixture() -> None:

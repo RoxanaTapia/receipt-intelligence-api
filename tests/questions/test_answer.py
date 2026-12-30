@@ -18,7 +18,7 @@ from app.questions.facts import (
 )
 from app.routers import questions as questions_router
 
-AGG_FIXTURES = Path(__file__).parent / "fixtures" / "aggregation"
+AGG_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "aggregation"
 
 
 class ScriptedClaude:

@@ -17,9 +17,9 @@ from app.models import Category
 from app.questions.answer import answer_question
 from app.questions.models import Intent, RoutedQuery
 from app.routers import questions as questions_router
-from tests.test_qa_api import ScriptedClaude
+from tests.questions.test_answer import ScriptedClaude
 
-AGG_FIXTURES = Path(__file__).parent / "fixtures" / "aggregation"
+AGG_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "aggregation"
 
 # Expected routing objects from docs/question-answering-test-matrix.md
 ROUTING_CASES: list[tuple[str, dict]] = [

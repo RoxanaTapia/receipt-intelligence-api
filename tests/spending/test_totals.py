@@ -13,7 +13,7 @@ from app.spending.totals import (
     resolve_time_range,
 )
 
-AGG_FIXTURES = Path(__file__).parent / "fixtures" / "aggregation"
+AGG_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "aggregation"
 
 
 def test_resolve_last_week() -> None:
