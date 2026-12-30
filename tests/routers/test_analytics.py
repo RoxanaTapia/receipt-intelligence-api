@@ -9,7 +9,7 @@ from app.main import app
 from app.models import Category
 from app.routers.analytics import get_data_path
 
-AGG_FIXTURES = Path(__file__).parent / "fixtures" / "aggregation"
+AGG_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "aggregation"
 
 
 def _client(data_path: Path) -> TestClient:

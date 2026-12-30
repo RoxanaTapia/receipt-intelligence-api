@@ -15,7 +15,7 @@ from app.models import Category
 from app.spending.summary import build_summary, category_percentage, format_period_label
 from app.spending.totals import aggregate_spending
 
-AGG_FIXTURES = Path(__file__).parent / "fixtures" / "aggregation"
+AGG_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "aggregation"
 
 
 def test_category_percentage_normal() -> None:

@@ -49,7 +49,7 @@ Insight signals on that window (see [Budget and diet insights](question-answerin
 
 ```bash
 source .venv/bin/activate
-pytest tests/test_qa_matrix.py -q
+pytest tests/questions/test_matrix.py -q
 ```
 
 These assert expected routing JSON validates as `RoutedQuery` and that scripted
@@ -86,7 +86,7 @@ Few-shot style questions from the routing contract.
 
 | ID | Question / setup | Expected outcome | Notes |
 |----|------------------|------------------|-------|
-| E1 | Any spend question with **empty** `RECEIPT_DATA_PATH` | Refuse `no_receipt_data`; **no** Claude calls | Covered in `tests/test_qa_api.py` |
+| E1 | Any spend question with **empty** `RECEIPT_DATA_PATH` | Refuse `no_receipt_data`; **no** Claude calls | Covered in `tests/questions/test_answer.py` |
 | E2 | How much did I spend on food in mid-spring? | Routing `error: ambiguous_time` → refuse `routing_failed` | Do not invent a year/window |
 | E3 | How much did I spend on electronics last week? | `error: unknown_category` **or** refuse via validation | Never invent a taxonomy value |
 | E4 | What is the meaning of life? | `error: unsupported_question` → refuse | Not a spending question |
@@ -116,7 +116,7 @@ curl "http://localhost:8000/analytics/insights?start_date=2026-05-01&end_date=20
 
 ## Expected routing JSON (machine-checkable)
 
-Success rows used by `tests/test_qa_matrix.py` — keep in sync when editing the tables above.
+Success rows used by `tests/questions/test_matrix.py` — keep in sync when editing the tables above.
 
 | ID | Expected `RoutedQuery` JSON |
 |----|-----------------------------|

@@ -62,7 +62,12 @@ app/
 │   ├── analytics.py       Spending, summary, insights, coverage
 │   └── questions.py       POST /questions
 └── main.py                The app, and GET /health
-tests/                     Automated tests and receipt fixtures
+tests/
+├── receipts/              Tests for receipt loading
+├── spending/              Tests for totals, summary, and insights
+├── questions/             Tests for routing, prompts, and answers
+├── routers/               Tests for health and analytics routes
+└── fixtures/              Receipt fixtures
 docs/                      Analytics, questions, and contributor notes
 Dockerfile                 Image the demo Compose file builds
 .env.example               Receipt folder and the key

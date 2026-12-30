@@ -21,7 +21,7 @@ from app.spending.insights import (
 from app.spending.summary import build_summary
 from app.spending.totals import aggregate_spending
 
-AGG_FIXTURES = Path(__file__).parent / "fixtures" / "aggregation"
+AGG_FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "aggregation"
 
 
 def _make_summary(by_category: list[tuple[Category, float]]) -> SummaryResponse:
