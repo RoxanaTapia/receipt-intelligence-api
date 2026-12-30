@@ -1,66 +1,35 @@
 """Analytics REST endpoints (#6).
 
-Thin HTTP adapter: query-string params → AnalyticsQuery → aggregation/summary/
-coverage services. Response models match docs/analytics-schema.md.
+Story: a caller asks for spending, a summary, insights, or receipt coverage.
+Steps: read the query, load the receipt folder, then return the matching totals.
 """
 
 from __future__ import annotations
 
-from datetime import date
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import ValidationError
+from fastapi import APIRouter, Depends
 
 from app.aggregation import aggregate_spending
 from app.analytics_models import (
     AggregationResponse,
     AnalyticsQuery,
-    AnalyticsTimeRange,
     ReceiptCoverageResponse,
     SummaryResponse,
-    TimeRangePreset,
 )
 from app.config import get_receipt_data_path
 from app.coverage import receipt_coverage
 from app.insight_models import InsightResponse
 from app.insight_service import generate_insights
-from app.models import Category
+from app.routers.analytics_query import build_analytics_query
 from app.summary import build_summary
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
 
 def get_data_path() -> Path:
-    """Resolved receipt directory — overridden in tests."""
+    """Resolved receipt directory. Overridden in tests."""
     return get_receipt_data_path()
-
-
-def build_analytics_query(
-    preset: TimeRangePreset | None = None,
-    n_days: int | None = Query(default=None, ge=1),
-    start_date: date | None = None,
-    end_date: date | None = None,
-    categories: list[Category] | None = Query(default=None),
-) -> AnalyticsQuery:
-    """Map flat query params to the #3 AnalyticsQuery contract."""
-    try:
-        return AnalyticsQuery(
-            time_range=AnalyticsTimeRange(
-                preset=preset,
-                n_days=n_days,
-                start_date=start_date,
-                end_date=end_date,
-            ),
-            categories=categories,
-        )
-    except ValidationError as exc:
-        # Drop raw input/ctx — they may contain date/enum objects that break JSON.
-        detail = [
-            {"type": err["type"], "loc": list(err.get("loc", ())), "msg": err["msg"]}
-            for err in exc.errors()
-        ]
-        raise HTTPException(status_code=422, detail=detail) from exc
 
 
 @router.get("/spending", response_model=AggregationResponse)
