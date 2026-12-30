@@ -1,8 +1,12 @@
-"""FastAPI entrypoint for the Receipt Intelligence API."""
+"""FastAPI entry. The routes live in the router files.
+
+Story: a caller hits health, analytics, or a spending question.
+Steps: create the app, include health, include analytics, include questions.
+"""
 
 from fastapi import FastAPI
 
-from app.routers import analytics, questions
+from app.routers import analytics, health, questions
 
 app = FastAPI(
     title="Receipt Intelligence API",
@@ -12,10 +16,9 @@ app = FastAPI(
     ),
 )
 
+# Step 1: health
+app.include_router(health.router)
+# Step 2: analytics
 app.include_router(analytics.router)
+# Step 3: questions
 app.include_router(questions.router)
-
-
-@app.get("/health")
-def health() -> dict[str, str]:
-    return {"status": "ok"}

@@ -1,4 +1,8 @@
-"""Natural-language question answering endpoint (#8)."""
+"""Natural-language question answering endpoint (#8).
+
+Story: a caller posts a spending question.
+Steps: resolve the receipt folder, require the hosted AI key, then answer.
+"""
 
 from __future__ import annotations
 
@@ -15,12 +19,12 @@ router = APIRouter(tags=["questions"])
 
 
 def get_data_path() -> Path:
-    """Resolved receipt directory — overridden in tests."""
+    """Resolved receipt directory. Overridden in tests."""
     return get_receipt_data_path()
 
 
 def get_claude() -> ClaudeCompleter:
-    """Live Claude client — overridden in tests with a stub."""
+    """Live Claude client. Overridden in tests with a stub."""
     if not get_anthropic_api_key():
         raise HTTPException(
             status_code=503,
