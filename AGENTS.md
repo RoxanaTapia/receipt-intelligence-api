@@ -27,6 +27,7 @@ The demo builds this API and shares that receipt folder.
 | Path | What it is |
 |---|---|
 | [README.md](README.md) | What this API is, and how to run it |
+| [CHANGELOG.md](CHANGELOG.md) | What changed |
 | [app/](app/) | The FastAPI application |
 | [app/main.py](app/main.py) | Entrypoint: builds the app and adds the routers |
 | [app/routers/](app/routers/) | Analytics and question routes |

@@ -45,32 +45,81 @@ This API adds the totals and answers in plain language. If the receipts do not c
 ```text
 app/
 ├── receipts/
-│   ├── load.py            Read categorized receipt JSON
-│   └── coverage.py        Which files loaded, and the date span
+│   ├── load.py                 Read categorized receipt JSON
+│   └── coverage.py             Which files loaded, and the date span
 ├── spending/
-│   ├── totals.py          Add the totals
-│   ├── summary.py         Facts from those totals
-│   └── insights.py        Budget and diet checks, in plain code
+│   ├── totals.py               Add the totals
+│   ├── summary.py              Facts from those totals
+│   └── insights.py             Budget and diet checks, in plain code
 ├── questions/
-│   ├── models.py          Question request, facts, and response shapes
-│   ├── route.py           Read the question into a lookup
-│   ├── facts.py           Totals the routed question needs
-│   ├── prompts.py         What hosted AI is asked to do
-│   ├── answer.py          The answer, from those facts
-│   └── client.py          The hosted AI call
+│   ├── models.py               Question request, facts, and response shapes
+│   ├── route.py                Read the question into a lookup
+│   ├── facts.py                Totals the routed question needs
+│   ├── prompts.py              What hosted AI is asked to do
+│   ├── answer.py               The answer, from those facts
+│   └── client.py               The hosted AI call
 ├── routers/
-│   ├── analytics.py       Spending, summary, insights, coverage
-│   └── questions.py       POST /questions
-└── main.py                The app, and GET /health
+│   ├── health.py               GET /health
+│   ├── analytics.py            Spending, summary, insights, coverage
+│   ├── analytics_query.py      Query parsing for the analytics routes
+│   └── questions.py            POST /questions
+├── analytics_models.py         Analytics request and response shapes
+├── insight_models.py           Insight shapes
+├── models.py                   Receipt JSON shapes
+├── config.py                   Receipt folder and the key
+└── main.py                     Builds the app and adds the routers
 tests/
-├── receipts/              Tests for receipt loading
-├── spending/              Tests for totals, summary, and insights
-├── questions/             Tests for routing, prompts, and answers
-├── routers/               Tests for health and analytics routes
-└── fixtures/              Receipt fixtures
-docs/                      Analytics, questions, and contributor notes
-Dockerfile                 Image the demo Compose file builds
-.env.example               Receipt folder and the key
+├── receipts/
+│   └── test_load.py            Tests for receipt loading
+├── spending/
+│   ├── test_totals.py          Tests for the totals
+│   ├── test_summary.py         Tests for the summary
+│   └── test_insights.py        Tests for the insights
+├── questions/
+│   ├── test_answer.py          Tests for the answer
+│   ├── test_matrix.py          Sample questions and expected routing
+│   └── test_prompts.py         Tests for the prompts
+├── routers/
+│   ├── test_health.py          Tests for GET /health
+│   └── test_analytics.py       Tests for the analytics routes
+├── fixtures/
+│   ├── categorized_receipt.json
+│   └── aggregation/
+│       ├── 2026-05-10_aldi_aaaaaaaa.json
+│       ├── 2026-05-15_rewe_aaaaaaaa.json
+│       ├── 2026-05-15_rewe_bbbbbbbb.json
+│       └── 2026-05-19_rewe_cccccccc.json
+└── test_analytics_models.py    Tests for the analytics shapes
+docs/
+├── analytics.md                Analytics guide
+├── analytics-schema.md         Analytics request and response shapes
+├── question-answering.md       How a question is answered
+├── question-answering-test-matrix.md
+│                               Sample questions and expected routing
+├── contributing.md             Notes for people changing the API
+└── screenshots/readme-case.png README image
+deploy/
+└── README.md                   Notes for the image contract
+.github/
+├── ISSUE_TEMPLATE.md           Issue template
+├── pull_request_template.md    Pull request template
+└── workflows/tests.yml         Runs the tests and Ruff
+.cursor/rules/
+├── documentation.mdc           Markdown style
+├── python-style.mdc            Python style
+├── tests.mdc                   Test rules
+└── working-in-this-repo.mdc    How a change happens
+AGENTS.md                       Project guide
+CHANGELOG.md                    What changed
+Dockerfile                      Image the demo Compose file builds
+LICENSE                         MIT license
+README.md                       What this API is, and how to run it
+pyproject.toml                  Ruff and pytest settings
+requirements.txt                Python dependencies
+.env.example                    Receipt folder and the key
+.editorconfig                   Editor settings
+.dockerignore                   Files the image build skips
+.gitignore                      Files git skips
 ```
 
 Under the hood: hosted AI is called only from `POST /questions`, once to read the question and once to write the sentence. The totals, the summary, and the budget and diet checks are plain code. This API does not read the PDFs.
@@ -101,9 +150,13 @@ The example `RECEIPT_DATA_PATH` points at a sibling checkout of [receipt-intelli
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+pip install ruff==0.17.6
+ruff check .
+ruff format --check .
+pytest
 uvicorn app.main:app --reload
 ```
 
 Health is at [http://localhost:8000/health](http://localhost:8000/health). To run this API with the visitor page, use the Compose file in [Receipt Intelligence](https://github.com/RoxanaTapia/receipt-intelligence-demo).
 
-[Analytics](docs/analytics.md) · [Questions](docs/question-answering.md) · [License](LICENSE)
+[Analytics](docs/analytics.md) · [Questions](docs/question-answering.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
