@@ -1,12 +1,18 @@
+# Build context is the repo root. The image copies requirements.txt and app/.
+
 .git
+.github
+.cursor
 .venv
-__pycache__
+**/__pycache__/
 *.py[cod]
-.pytest_cache
+.pytest_cache/
+.ruff_cache/
+
 .env
 .env.*
 !.env.example
-tests
-docs
-.cursor
+
+tests/
+docs/
 *.md
