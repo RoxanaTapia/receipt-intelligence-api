@@ -13,10 +13,10 @@ Pydantic mirrors live in [`app/analytics_models.py`](../app/analytics_models.py)
 
 | Layer | Implementation |
 |-------|----------------|
-| Aggregation + dedup | [`app/aggregation.py`](../app/aggregation.py) |
-| Structured summaries | [`app/summary.py`](../app/summary.py) |
+| Aggregation + dedup | [`app/spending/totals.py`](../app/spending/totals.py) |
+| Structured summaries | [`app/spending/summary.py`](../app/spending/summary.py) |
 | REST endpoints | [`app/routers/analytics.py`](../app/routers/analytics.py) |
-| Receipt coverage | [`app/coverage.py`](../app/coverage.py) |
+| Receipt coverage | [`app/receipts/coverage.py`](../app/receipts/coverage.py) |
 
 ```mermaid
 flowchart LR
@@ -164,7 +164,7 @@ Summaries turn an `AggregationResponse` into percentages, top-N categories, a
 period label, and template-filled `summary_facts[]`.
 
 ⚠️ Still **structured data**, not Claude prose. Narration comes later in Q&A.
-Call `build_summary()` in [`app/summary.py`](../app/summary.py).
+Call `build_summary()` in [`app/spending/summary.py`](../app/spending/summary.py).
 
 ### Summary fields
 
@@ -264,7 +264,7 @@ Template patterns (filled into `SummaryFact.text`):
 `GET /analytics/insights` (and `general_insight` on `POST /questions`) builds
 rule-based signals from a [`SummaryResponse`](#structured-summaries). Heuristics
 and thresholds: [question-answering.md](question-answering.md#budget-and-diet-insights).
-Code: [`app/insight_service.py`](../app/insight_service.py).
+Code: [`app/spending/insights.py`](../app/spending/insights.py).
 
 ### Insight response shape
 
@@ -379,9 +379,9 @@ Live OpenAPI: `GET /docs` when the API is running.
 
 | Service | Module |
 |---------|--------|
-| Aggregation | [`app/aggregation.py`](../app/aggregation.py) |
-| Summaries | [`app/summary.py`](../app/summary.py) |
-| Coverage | [`app/coverage.py`](../app/coverage.py) |
+| Aggregation | [`app/spending/totals.py`](../app/spending/totals.py) |
+| Summaries | [`app/spending/summary.py`](../app/spending/summary.py) |
+| Coverage | [`app/receipts/coverage.py`](../app/receipts/coverage.py) |
 | REST routes | [`app/routers/analytics.py`](../app/routers/analytics.py) |
 
 Receipt / line-item persistence shapes remain in [`app/models.py`](../app/models.py).

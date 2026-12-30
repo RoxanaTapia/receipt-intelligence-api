@@ -393,7 +393,7 @@ loaded receipt span if omitted) replace a rolling preset so undated demo
 questions are not resolved against clock-today.
 
 For `general_insight`, `facts.insights` holds the structured insight list from
-[`generate_insights()`](../app/insight_service.py).
+[`generate_insights()`](../app/spending/insights.py).
 
 ## Budget and diet insights
 
@@ -406,7 +406,7 @@ or nutritional advice.
 | `POST /questions` with `general_insight` | `_gather_facts` → `generate_insights(summary)` → `facts.insights` → narration |
 | `GET /analytics/insights` | Same heuristics; returns `InsightResponse` without Claude |
 
-Implementation: [`app/insight_service.py`](../app/insight_service.py),
+Implementation: [`app/spending/insights.py`](../app/spending/insights.py),
 [`app/insight_models.py`](../app/insight_models.py).
 
 ### Insight types
@@ -418,7 +418,7 @@ Implementation: [`app/insight_service.py`](../app/insight_service.py),
 | `high_discretionary_share` | `(snacks + drinks) / total × 100` | **40%**. Warning when above | `warning` / `ok` |
 
 Constants: `SNACKS_SHARE_OF_GROCERY_WARN_PCT`, `HIGH_DISCRETIONARY_WARN_PCT`
-in [`app/insight_service.py`](../app/insight_service.py) (overridable as
+in [`app/spending/insights.py`](../app/spending/insights.py) (overridable as
 keyword args for tests).
 
 Zero totals: shares are `0`; no warning severities; `top_spend_category` reports

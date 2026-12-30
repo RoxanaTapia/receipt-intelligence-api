@@ -1,7 +1,7 @@
 """Structured budget and diet insight objects (#10).
 
 Heuristics produce these shapes; Claude may only narrate them — never invent
-amounts. Thresholds live in ``insight_service`` and are documented in
+amounts. Thresholds live in ``spending.insights`` and are documented in
 ``docs/question-answering.md``.
 """
 
