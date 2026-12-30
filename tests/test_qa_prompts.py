@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from app.qa_prompts import build_routing_user_message
+from app.questions.prompts import build_routing_user_message
 
 
 def test_routing_message_includes_receipt_span() -> None:

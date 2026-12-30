@@ -10,12 +10,12 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.qa_facts import (
+from app.questions.answer import answer_question
+from app.questions.facts import (
     DEFAULTED_TO_CORPUS_SPAN,
     DEFAULTED_TO_REQUEST_WINDOW,
     question_mentions_time,
 )
-from app.qa_service import answer_question
 from app.routers import questions as questions_router
 
 AGG_FIXTURES = Path(__file__).parent / "fixtures" / "aggregation"

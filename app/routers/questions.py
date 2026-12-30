@@ -10,10 +10,10 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.claude_client import AnthropicClaudeClient, ClaudeCompleter
 from app.config import get_anthropic_api_key, get_data_path
-from app.qa_models import QuestionRequest, QuestionResponse
-from app.qa_service import answer_question
+from app.questions.answer import answer_question
+from app.questions.client import AnthropicClaudeClient, ClaudeCompleter
+from app.questions.models import QuestionRequest, QuestionResponse
 
 router = APIRouter(tags=["questions"])
 

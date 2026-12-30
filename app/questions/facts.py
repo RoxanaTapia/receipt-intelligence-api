@@ -1,4 +1,8 @@
-"""Build the spending totals the routed question needs."""
+"""Build the spending totals the routed question needs.
+
+Story: a routed question needs the matching totals.
+Steps: apply an undated window, add the totals, then attach summary or insights.
+"""
 
 from __future__ import annotations
 
@@ -11,7 +15,7 @@ from app.analytics_models import (
     AnalyticsQuery,
     AnalyticsTimeRange,
 )
-from app.qa_models import Intent, QuestionFacts, QuestionQuery, RoutedQuery
+from app.questions.models import Intent, QuestionFacts, QuestionQuery, RoutedQuery
 from app.spending.insights import generate_insights
 from app.spending.summary import build_summary
 from app.spending.totals import aggregate_spending, resolve_time_range

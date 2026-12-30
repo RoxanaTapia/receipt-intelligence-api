@@ -1,4 +1,8 @@
-"""Read the JSON Claude returns when it decides what kind of spending question this is."""
+"""Read the JSON Claude returns when it decides what kind of spending question this is.
+
+Story: a caller asks a spending question in plain language.
+Steps: send the routing prompt, parse the JSON, then return the routed query.
+"""
 
 from __future__ import annotations
 
@@ -7,9 +11,9 @@ import re
 from datetime import date
 
 from app.analytics_models import ReceiptCoverageResponse
-from app.claude_client import ClaudeCompleter
-from app.qa_models import RoutedQuery
-from app.qa_prompts import ROUTING_SYSTEM, build_routing_user_message
+from app.questions.client import ClaudeCompleter
+from app.questions.models import RoutedQuery
+from app.questions.prompts import ROUTING_SYSTEM, build_routing_user_message
 
 _JSON_FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE | re.MULTILINE)
 
