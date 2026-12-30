@@ -32,7 +32,7 @@ The demo builds this API and shares that receipt folder.
 | [app/routers/](app/routers/) | Analytics and question routes |
 | [app/receipts/load.py](app/receipts/load.py) | Reads categorized receipt JSON |
 | [app/spending/totals.py](app/spending/totals.py) | Spending totals |
-| [app/qa_service.py](app/qa_service.py) | Answers a question from those totals |
+| [app/questions/answer.py](app/questions/answer.py) | Answers a question from those totals |
 | [docs/analytics.md](docs/analytics.md) | Analytics guide |
 | [docs/analytics-schema.md](docs/analytics-schema.md) | Analytics request and response shapes |
 | [docs/question-answering.md](docs/question-answering.md) | How a question is answered |

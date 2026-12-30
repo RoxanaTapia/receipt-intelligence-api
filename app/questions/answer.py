@@ -1,6 +1,7 @@
 """Natural-language Q&A pipeline (#8).
 
-Route question → validate → analytics facts → Claude narration grounded in facts.
+Story: a caller asks a spending question.
+Steps: refuse empty or missing data, route the question, gather facts, then narrate.
 """
 
 from __future__ import annotations
@@ -11,11 +12,11 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from app.claude_client import AnthropicClaudeClient, ClaudeCompleter
-from app.qa_facts import _gather_facts, _to_question_query, apply_undated_window
-from app.qa_models import QuestionFacts, QuestionResponse
-from app.qa_prompts import NARRATION_SYSTEM, build_narration_user_message
-from app.qa_routing import _route_question
+from app.questions.client import AnthropicClaudeClient, ClaudeCompleter
+from app.questions.facts import _gather_facts, _to_question_query, apply_undated_window
+from app.questions.models import QuestionFacts, QuestionResponse
+from app.questions.prompts import NARRATION_SYSTEM, build_narration_user_message
+from app.questions.route import _route_question
 from app.receipts.coverage import receipt_coverage
 
 

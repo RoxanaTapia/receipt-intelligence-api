@@ -4,7 +4,7 @@ A spending question is routed, the totals are added, and hosted AI writes the se
 
 Sample questions and expected routing: [question-answering-test-matrix.md](question-answering-test-matrix.md). Shapes and the analytics guide: [analytics-schema.md](analytics-schema.md), [analytics.md](analytics.md). Categories and prompt style from the reading step: [categorization-schema.md](https://github.com/RoxanaTapia/receipt-intelligence-n8n/blob/main/docs/categorization-schema.md), [n8n-claude-standards.md](https://github.com/RoxanaTapia/receipt-intelligence-n8n/blob/main/docs/n8n-claude-standards.md).
 
-Operators use this page for setup and example requests. The running prompt is the short one in [`app/qa_prompts.py`](../app/qa_prompts.py), which [`app/qa_service.py`](../app/qa_service.py) sends. The [test matrix](question-answering-test-matrix.md) holds the expected routing and key facts.
+Operators use this page for setup and example requests. The running prompt is the short one in [`app/questions/prompts.py`](../app/questions/prompts.py), which [`app/questions/answer.py`](../app/questions/answer.py) sends. The [test matrix](question-answering-test-matrix.md) holds the expected routing and key facts.
 
 ## Pipeline
 
@@ -19,7 +19,7 @@ flowchart LR
   N --> Ans["Grounded answer"]
 ```
 
-`POST /questions` runs this flow in [`app/qa_service.py`](../app/qa_service.py).
+`POST /questions` runs this flow in [`app/questions/answer.py`](../app/questions/answer.py).
 Insights run only for `general_insight` (same heuristics as `GET /analytics/insights`).
 
 ## Setup and curl
@@ -109,7 +109,7 @@ windows (`last_week`, `last_month`, `last_N_days`) are relative to `as_of`
 (usually today), not calendar week/month boundaries. Undated questions do
 **not** use those presets. See the last row below. Python also rewrites a
 rolling preset when the question named no period (`apply_undated_window` in
-[`app/qa_facts.py`](../app/qa_facts.py)), so a router that still emits
+[`app/questions/facts.py`](../app/questions/facts.py)), so a router that still emits
 `last_week` is corrected before aggregation.
 
 | Phrase (examples) | Routed `time_range` |
@@ -337,7 +337,7 @@ Q: How much did I spend per category?
 
 ## Parse → validate
 
-After the routing call (`app/qa_service.py`):
+After the routing call (`app/questions/answer.py`):
 
 | Step | Check |
 |------|-------|
@@ -354,7 +354,7 @@ Amounts must come only from the facts JSON.
 
 ### Production prompt
 
-Implemented in [`app/qa_prompts.py`](../app/qa_prompts.py) (`NARRATION_SYSTEM` +
+Implemented in [`app/questions/prompts.py`](../app/questions/prompts.py) (`NARRATION_SYSTEM` +
 `build_narration_user_message`). Distilled form:
 
 ```text

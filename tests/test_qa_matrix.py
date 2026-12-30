@@ -14,8 +14,8 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from app.models import Category
-from app.qa_models import Intent, RoutedQuery
-from app.qa_service import answer_question
+from app.questions.answer import answer_question
+from app.questions.models import Intent, RoutedQuery
 from app.routers import questions as questions_router
 from tests.test_qa_api import ScriptedClaude
 
