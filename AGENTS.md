@@ -30,8 +30,11 @@ The demo builds this API and shares that receipt folder.
 | [app/](app/) | The FastAPI application |
 | [app/main.py](app/main.py) | Entrypoint and health check |
 | [app/routers/](app/routers/) | Analytics and question routes |
+| [app/receipts/](app/receipts/) | Receipt loading and coverage |
 | [app/receipts/load.py](app/receipts/load.py) | Reads categorized receipt JSON |
+| [app/spending/](app/spending/) | Totals, summary, and insights |
 | [app/spending/totals.py](app/spending/totals.py) | Spending totals |
+| [app/questions/](app/questions/) | Routing, facts, prompts, and the answer |
 | [app/questions/answer.py](app/questions/answer.py) | Answers a question from those totals |
 | [docs/analytics.md](docs/analytics.md) | Analytics guide |
 | [docs/analytics-schema.md](docs/analytics-schema.md) | Analytics request and response shapes |
@@ -41,7 +44,9 @@ The demo builds this API and shares that receipt folder.
 | [tests/](tests/) | Automated tests and receipt fixtures |
 | [.github/workflows/tests.yml](.github/workflows/tests.yml) | Runs the tests and Ruff on GitHub |
 | [.cursor/rules/](.cursor/rules/) | Rules for agents working in this repo |
-| [pyproject.toml](pyproject.toml) | Ruff settings |
+| [pyproject.toml](pyproject.toml) | Ruff and pytest settings |
+| [Dockerfile](Dockerfile) | Image the demo Compose file builds |
+| [deploy/](deploy/) | Notes for that image contract |
 | [requirements.txt](requirements.txt) | Python dependencies |
 | [LICENSE](LICENSE) | MIT license |
 
